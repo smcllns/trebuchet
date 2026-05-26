@@ -1,0 +1,7 @@
+.DS_Store
+.superpowers/
+.trebuchet-dev/
+.trebuchet-e2e/
+docs/prd/trebuchet-desk-setup.jpeg
+docs/screenshots/
+node_modules/

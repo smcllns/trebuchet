@@ -1,0 +1,19 @@
+{
+  "tasks": {
+    "test": "deno test --allow-read --allow-write --allow-env --allow-net",
+    "fmt": "deno fmt",
+    "lint": "deno lint"
+  },
+  "imports": {
+    "std/assert": "jsr:@std/assert@1.0.19",
+    "zod": "npm:zod@3.25.76"
+  },
+  "compilerOptions": {
+    "strict": true
+  },
+  "fmt": {
+    "lineWidth": 100,
+    "semiColons": true,
+    "singleQuote": false
+  }
+}

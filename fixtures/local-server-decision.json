@@ -1,0 +1,49 @@
+{
+  "title": "Decision: what is the right local server approach for this prototype?",
+  "source": {
+    "agent_name": "Codex",
+    "cwd": "/workspace/trebuchet",
+    "session_id": "browser-e2e"
+  },
+  "context": "The iPad needs to show pending agent decisions from this Mac while preserving the fast terminal path. We need a local server approach that is easy to run today and does not block a later move to the Mac Mini.",
+  "options": [
+    {
+      "id": "A",
+      "label": "Single Deno server in this repo",
+      "description": "Use one explicit local server for API, SSE, and the iPad UI.",
+      "tradeoffs": [
+        { "label": "Speed", "tone": "green", "text": "Fastest working desk test" },
+        { "label": "Risk", "tone": "amber", "text": "Plain LAN HTTP is prototype-only" },
+        { "label": "Future fit", "tone": "green", "text": "Can move to Mac Mini later" },
+        { "label": "Effort", "tone": "green", "text": "Smallest moving parts" }
+      ]
+    },
+    {
+      "id": "B",
+      "label": "Static UI plus JSON files",
+      "description": "Avoid a server at first and let files drive the UI.",
+      "tradeoffs": [
+        { "label": "Speed", "tone": "amber", "text": "Quick UI, awkward live updates" },
+        { "label": "Risk", "tone": "red", "text": "Harder browser write path" },
+        { "label": "Future fit", "tone": "amber", "text": "Will need server soon" },
+        { "label": "Effort", "tone": "amber", "text": "Simple until it is not" }
+      ]
+    },
+    {
+      "id": "C",
+      "label": "Cloud-hosted queue",
+      "description": "Start with a network service that can work from anywhere.",
+      "tradeoffs": [
+        { "label": "Speed", "tone": "red", "text": "Auth and deploy first" },
+        { "label": "Risk", "tone": "amber", "text": "Bigger security surface" },
+        { "label": "Future fit", "tone": "green", "text": "Long-term remote friendly" },
+        { "label": "Effort", "tone": "red", "text": "Too much for v1" }
+      ]
+    }
+  ],
+  "recommendation": {
+    "option_id": "A",
+    "reason": "It proves the loop with the fewest moving parts while leaving the Mac Mini path open."
+  },
+  "comment_prompt": "Add a note or ask for more context..."
+}
